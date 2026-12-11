@@ -1,0 +1,28 @@
+method: psca_wr
+model: ai21labs/AI21-Jamba-Mini-1.5
+data: spider
+output_dir: outputs/jamba-mini/spider/psca_wr/seed42
+seed: 42
+batch_size: 4
+eval_batch_size: 1
+learning_rate: 0.0025
+num_epochs: 10
+prec: bf16
+device_map: auto
+load_in_4bit: true
+load_in_8bit: false
+use_mamba_kernels: true
+num_data_workers: 8
+eval_epochs: 1
+val_data_split: val
+eval_gen:
+  max_length: 1024
+  min_length: 5
+  num_beams: 5
+optim: adamw_torch
+use_psca_wr: true
+psca_rank: 16
+psca_alpha: 1.0
+psca_dropout: 0.0
+psca_init_zero: true
+psca_projector_scale: 0.0225

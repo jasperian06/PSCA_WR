@@ -1,0 +1,31 @@
+method: psca_wr
+model: state-spaces/mamba2-130m
+data: dart
+output_dir: outputs/mamba2-130m/dart/psca_wr/seed88
+seed: 88
+batch_size: 16
+eval_batch_size: 1
+learning_rate: 0.01
+num_epochs: 10
+prec: bf16
+no_save: false
+num_data_workers: 0
+eval_epochs: 1
+val_data_split: val
+eval_gen:
+  max_length: 1024
+  min_length: 5
+  num_beams: 5
+train_kwargs:
+  max_seqlen: 1024
+metric_for_best_model: meteor
+use_psca_wr: true
+psca_rank: 8
+psca_alpha: 1.0
+psca_dropout: 0.0
+psca_target_modules: mamba2_ssd
+psca_init_zero: true
+psca_projector_scale: 0.01
+psca_mamba2_condition_source: r
+psca_mamba2_bc_head_type: lowrank
+psca_mamba2_bc_rank: 8

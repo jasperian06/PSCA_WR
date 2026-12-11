@@ -1,0 +1,26 @@
+# Joint configuration. train.py automatically routes output_dir from psca_wr to psca_wr_lora.
+method: psca_wr
+model: state-spaces/mamba-130m
+data: glue_qnli
+output_dir: outputs/mamba-130m/glue_qnli/psca_wr/seed88
+seed: 88
+batch_size: 16
+eval_batch_size: 1
+learning_rate: 0.001
+num_epochs: 10
+prec: bf16
+no_save: false
+num_data_workers: 8
+use_psca_wr: true
+psca_rank: 8
+psca_alpha: 1.0
+psca_dropout: 0.0
+psca_init_zero: true
+psca_projector_scale: 0.01
+
+# Mamba-1 joint PSCA-WR + Projector LoRA (X, Z, Out)
+use_lora: true
+lora_rank: 8
+lora_alpha: 8.0
+lora_dropout: 0.1
+lora_target_modules: [in_proj_x, in_proj_z, out_proj]

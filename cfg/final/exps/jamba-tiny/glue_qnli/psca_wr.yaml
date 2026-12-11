@@ -1,0 +1,16 @@
+method: psca_wr
+batch_size: 16
+data: glue_qnli
+learning_rate: 0.003
+model: ai21labs/Jamba-tiny-dev
+num_epochs: 10
+output_dir: outputs/jamba-tiny/glue_qnli/psca_wr/seed88
+prec: bf16
+seed: 88
+use_psca_wr: true
+psca_rank: 8
+psca_alpha: 1.0
+psca_dropout: 0.0
+psca_init_zero: true
+psca_projector_scale: 0.01
+eval_batch_size: 16
